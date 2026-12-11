@@ -42,7 +42,9 @@ services:
     runtime: node
     plan: free
     rootDir: frontend
-    buildCommand: npm ci && npm run build
+    # The site's prebuild packs the Chrome extension from ../extension for the in-chat
+    # download, so the extension's packages are installed first.
+    buildCommand: (cd ../extension && npm ci) && npm ci && npm run build
     startCommand: npm run start
     envVars:
       - key: NODE_VERSION
